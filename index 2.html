@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>J&amp;G’s Basketball Trainings</title>
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --header:#222428;
+      --accent:#ff4da6; /* pink */
+      --card:#ffffff;
+      --muted:#666;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,var(--bg),#fff);
+      color:#111;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    header{
+      background:linear-gradient(90deg,var(--header),#2b2d2f);
+      color:white;
+      padding:28px 18px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    }
+    .logo{
+      width:64px;
+      height:64px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 64px;
+    }
+    .site-title h1{
+      margin:0;
+      font-size:22px;
+      letter-spacing:0.2px;
+    }
+    .site-title p{
+      margin:4px 0 0 0;
+      font-size:13px;
+      color:rgba(255,255,255,0.9);
+    }
+
+    nav{
+      display:flex;
+      gap:12px;
+      margin:16px;
+      justify-content:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:#fff;
+      background:rgba(255,255,255,0.06);
+      padding:8px 14px;
+      border-radius:8px;
+      font-size:14px;
+    }
+    main{max-width:900px;margin:22px auto;padding:0 16px;}
+
+    section{margin:18px 0}
+    .card{
+      background:var(--card);
+      padding:16px;
+      border-radius:10px;
+      box-shadow:0 6px 20px rgba(16,24,40,0.06);
+      margin-bottom:12px;
+    }
+
+    label{display:block;font-weight:600;margin:8px 0 6px 0}
+    input[type="text"], input[type="email"], input[type="date"], select, textarea{
+      width:100%;
+      padding:12px;
+      border-radius:8px;
+      border:1px solid #e6e6e9;
+      font-size:15px;
+      background:white;
+    }
+    textarea { min-height:100px; resize:vertical; }
+
+    .btn{
+      background:var(--header);
+      color:white;
+      padding:12px 18px;
+      border-radius:8px;
+      border:none;
+      font-weight:600;
+      cursor:pointer;
+      margin-top:12px;
+      width:100%;
+    }
+    .btn:disabled{opacity:0.6;cursor:not-allowed}
+
+    .confirmation{
+      margin-top:12px;
+      padding:12px;
+      border-radius:8px;
+      background:linear-gradient(90deg, rgba(34,34,34,0.03), rgba(255,77,166,0.02));
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    .small{font-size:13px;color:var(--muted)}
+    .list-item { padding:10px 12px; border-radius:8px; margin-bottom:8px; background:#fbfbfd; border:1px solid #f0f0f3; }
+
+    @media(min-width:800px){
+      header{padding:28px 40px}
+      .site-title h1{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" aria-hidden="true">
+      <!-- Inline pink basketball SVG logo -->
+      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="g1" cx="50%" cy="30%">
+            <stop offset="0%" stop-color="#ff7ab7"/>
+            <stop offset="100%" stop-color="#ff3f8f"/>
+          </radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30" fill="url(#g1)"/>
+        <path d="M10 32c0 12.15 9.85 22 22 22" stroke="#fff" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+        <path d="M54 32c0-12.15-9.85-22-22-22" stroke="#fff" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 18c8 8 16 8 32 0" stroke="#fff" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+        <path d="M16 46c8-8 16-8 32 0" stroke="#fff" stroke-opacity="0.18" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="site-title">
+      <h1>J&amp;G’s Basketball Trainings</h1>
+      <p>Book your training sessions &amp; stay updated!</p>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#booking">Book Training</a>
+    <a href="#posts">Updates</a>
+  </nav>
+
+  <main>
+    <!-- Booking -->
+    <section id="booking" class="card" aria-labelledby="booking-title">
+      <h2 id="booking-title">Book a Training Session</h2>
+
+      <form id="bookingForm" autocomplete="off">
+        <label for="name">Your Name</label>
+        <input id="name" type="text" placeholder="Your Name" required />
+
+        <label for="email">Your Email</label>
+        <input id="email" type="email" placeholder="Your Email" required />
+
+        <label for="date">Date</label>
+        <input id="date" type="date" required />
+
+        <label for="time">Time</label>
+        <select id="time" required aria-required="true"></select>
+
+        <button type="submit" class="btn">Book Session</button>
+      </form>
+
+      <div id="confirmation" class="confirmation small" aria-live="polite" style="display:none"></div>
+
+      <div style="margin-top:14px">
+        <h3 class="small">Upcoming bookings (local only)</h3>
+        <div id="bookingList" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- Posts -->
+    <section id="posts" class="card" aria-labelledby="posts-title">
+      <h2 id="posts-title">Training Updates & Announcements</h2>
+
+      <form id="postForm">
+        <label for="postContent">Write a new update</label>
+        <textarea id="postContent" placeholder="Write an update for your players..."></textarea>
+        <button type="submit" class="btn">Post Update</button>
+      </form>
+
+      <div style="margin-top:14px">
+        <h3 class="small">Recent posts</h3>
+        <div id="postList" style="margin-top:8px"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
+    const EMAILJS_COACH_TEMPLATE_ID = "YOUR_COACH_TEMPLATE_ID";
+    const EMAILJS_CUSTOMER_TEMPLATE_ID = "YOUR_CUSTOMER_TEMPLATE_ID";
+
+    (function(){
+      if (window.emailjs) {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+      }
+    })();
+
+    const weekdayTimes = ["3:00 PM","4:00 PM","5:00 PM","6:00 PM","7:00 PM"];
+    const weekendTimes = ["12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM","5:00 PM","6:00 PM","7:00 PM"];
+
+    const dateInput = document.getElementById("date");
+    const timeSelect = document.getElementById("time");
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingListEl = document.getElementById("bookingList");
+    const confirmationEl = document.getElementById("confirmation");
+
+    const postForm = document.getElementById("postForm");
+    const postContentEl = document.getElementById("postContent");
+    const postListEl = document.getElementById("postList");
+
+    const STORAGE_BOOKINGS = "jg_bookings_v1";
+    const STORAGE_POSTS = "jg_posts_v1";
+
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth()+1).padStart(2,'0');
+    const dd = String(today.getDate()).padStart(2,'0');
+    const todayStr = `${yyyy}-${mm}-${dd}`;
+    dateInput.min = todayStr;
+    dateInput.value = todayStr;
+
+    function populateTimes(dateStr){
+      timeSelect.innerHTML = "";
+      const chosen = new Date(dateStr + 'T00:00:00');
+      const day = chosen.getDay();
+      const options = (day === 0 || day === 6) ? weekendTimes : weekdayTimes;
+      options.forEach(t => {
+        const opt = document.createElement("option");
+        opt.value = t;
+        opt.textContent = t;
+        timeSelect.appendChild(opt);
+      });
+    }
+    populateTimes(dateInput.value);
+    dateInput.addEventListener("change", () => populateTimes(dateInput.value));
+
+    let bookings = JSON.parse(localStorage.getItem(STORAGE_BOOKINGS)) || [];
+    function renderBookings(){
+      bookingListEl.innerHTML = "";
+      if (bookings.length === 0){
+        bookingListEl.innerHTML = '<div class="small">No bookings yet.</div>';
+        return;
+      }
+      bookings.slice().reverse().forEach(b => {
+        const d = document.createElement("div");
+        d.className = "list-item";
+        d.innerHTML = `<strong>${escapeHtml(b.name)}</strong> · ${escapeHtml(b.email)}<br><span class="small">${escapeHtml(b.date)} @ ${escapeHtml(b.time)}</span>`;
+        bookingListEl.appendChild(d);
+      });
+    }
+    renderBookings();
+
+    let posts = JSON.parse(localStorage.getItem(STORAGE_POSTS)) || [];
+    function renderPosts(){
+      postListEl.innerHTML = "";
+      if (posts.length === 0){
+        postListEl.innerHTML = '<div class="small">No posts yet.</div>';
+        return;
+      }
+      posts.slice().reverse().forEach(p => {
+        const d = document.createElement("div");
+        d.className = "list-item";
+        d.innerHTML = `<div>${escapeHtml(p.content)}</div><div class="small" style="margin-top:6px">${new Date(p.created).toLocaleString()}</div>`;
+        postListEl.appendChild(d);
+      });
+    }
+    renderPosts();
+
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const date = document.getElementById("date").value;
+      const time = document.getElementById("time").value;
+
+      if (!name || !email || !date || !time){
+        showConfirmation("Please fill out all fields.", true);
+        return;
+      }
+
+      const booking = { name, email, date, time, created: Date.now() };
+      bookings.push(booking);
+      localStorage.setItem(STORAGE_BOOKINGS, JSON.stringify(bookings));
+      renderBookings();
+
+      showConfirmation(`✅ ${escapeHtml(name)}, your session on ${escapeHtml(date)} at ${escapeHtml(time)} is booked!`);
+
+      bookingForm.reset();
+      dateInput.value = todayStr;
+      populateTimes(dateInput.value);
+
+      if (window.emailjs && EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_COACH_TEMPLATE_ID && EMAILJS_CUSTOMER_TEMPLATE_ID) {
+        try {
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_COACH_TEMPLATE_ID, { name, email, date, time });
+          await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_CUSTOMER_TEMPLATE_ID, { name, date, time, to_email: email });
+          console.log("Both emails sent.");
+        } catch (err) {
+          console.error("EmailJS error:", err);
+          showConfirmation("Booking saved locally, but email notification failed. Check EmailJS keys.", true);
+        }
+      }
+    });
+
+    postForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const content = postContentEl.value.trim();
+      if (!content) return;
+      const p = { content, created: Date.now() };
+      posts.push(p);
+      localStorage.setItem(STORAGE_POSTS, JSON.stringify(posts));
+      renderPosts();
+      postForm.reset();
+    });
+
+    function showConfirmation(txt, isError = false){
+      confirmationEl.style.display = "block";
+      confirmationEl.style.borderLeft = isError ? "4px solid #ff6b6b" : "4px solid var(--accent)";
+      confirmationEl.textContent = txt;
+      setTimeout(() => {
+        confirmationEl.style.display = "none";
+      }, 7000);
+    }
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'", "&#39;");
+    }
+  </script>
+</body>
+</html>
